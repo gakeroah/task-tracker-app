@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:task_tracker_app/features/task/presentation/pages/task_detail_page.dart';
 
 import '../providers/task_provider.dart';
 import '../widgets/task_item_card.dart';
+import 'add_task_page.dart';
 
 class TaskListPage extends StatelessWidget {
   const TaskListPage({super.key});
@@ -68,12 +71,10 @@ class TaskListPage extends StatelessWidget {
               return TaskItemCard(
                 task: task,
                 onTap: () {
-
+                  context.push('/detail', extra: task);
                 },
                 onStatusChanged: (value) {
-                  if (value != null) {
-                    provider.toggleTaskStatus(task.id, task.isDone);
-                  }
+                  if (value != null) provider.toggleTaskStatus(task.id, task.isDone);
                 },
               );
             },
@@ -82,7 +83,7 @@ class TaskListPage extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-
+          context.push('/add');
         },
         icon: const Icon(Icons.add),
         label: const Text('New Task'),

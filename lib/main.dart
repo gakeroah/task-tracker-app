@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'core/di/injection_container.dart' as di;
-import 'features/task/presentation/pages/task_list_page.dart';
+import 'core/routes/app_router.dart';
 import 'features/task/presentation/providers/task_provider.dart';
 
 void main() async {
@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
           create: (_) => di.sl<TaskProvider>()..fetchTasks(),
         ),
       ],
-      child: MaterialApp(
+      child: MaterialApp.router(
         title: 'Task Tracker',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
@@ -37,7 +37,8 @@ class MyApp extends StatelessWidget {
             foregroundColor: Colors.white,
           ),
         ),
-        home: const TaskListPage(),
+        // Hubungkan dengan konfigurasi router
+        routerConfig: appRouter,
       ),
     );
   }
