@@ -16,13 +16,21 @@ class TaskRepositoryImpl implements TaskRepository {
   @override
   Future<List<TaskEntity>> getTasks() async {
     try {
+      final localTasks = await localDataSource.getCachedTasks();
       final remoteTasks = await remoteDataSource.getTasks();
+      if (remoteTasks.isEmpty && localTasks.isNotEmpty) {
+        for (var task in localTasks) {
+          await remoteDataSource.addTask(TaskModel.fromEntity(task));
+        }
+
+        return List<TaskEntity>.from(localTasks);
+      }
       await localDataSource.cacheTasks(remoteTasks);
-      return remoteTasks;
+      return List<TaskEntity>.from(remoteTasks);
     } catch (e) {
       final localTasks = await localDataSource.getCachedTasks();
       if (localTasks.isNotEmpty) {
-        return localTasks;
+        return List<TaskEntity>.from(localTasks);
       } else {
         throw Exception('No internet connection and no cached data.');
       }

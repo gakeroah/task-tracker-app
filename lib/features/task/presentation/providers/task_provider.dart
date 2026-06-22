@@ -39,7 +39,8 @@ class TaskProvider extends ChangeNotifier {
       notifyListeners();
       return true;
     } catch (e) {
-      _errorMessage = 'Failed to add task';
+      debugPrint('ERROR ADD TASK: $e');
+      _errorMessage = 'Failed to add task: $e';
       return false;
     }
   }
