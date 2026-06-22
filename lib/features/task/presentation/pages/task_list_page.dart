@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:task_tracker_app/features/task/presentation/pages/task_detail_page.dart';
 
 import '../providers/task_provider.dart';
 import '../widgets/task_item_card.dart';
-import 'add_task_page.dart';
 
 class TaskListPage extends StatelessWidget {
   const TaskListPage({super.key});

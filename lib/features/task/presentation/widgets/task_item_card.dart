@@ -27,14 +27,13 @@ class TaskItemCard extends StatelessWidget {
         leading: Checkbox(
           value: task.isDone,
           onChanged: onStatusChanged,
-          shape: const CircleBorder(), // Membuat checkbox berbentuk bulat agar lebih modern
+          shape: const CircleBorder(),
         ),
         title: Text(
           task.title,
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 16,
-            // Memberikan efek coretan jika task sudah selesai
             decoration: task.isDone ? TextDecoration.lineThrough : null,
             color: task.isDone ? Colors.grey : Colors.black87,
           ),
